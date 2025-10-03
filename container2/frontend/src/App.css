@@ -1,0 +1,489 @@
+/* ------------------ RESET ------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top left, #c2c3ca, #7f7fd4); /* dark blue gradient */
+  color: #e0e0e0;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ------------------ NAVBAR ------------------ */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 10%;
+  background: rgba(10, 15, 47, 0.95);
+  border-bottom: 1px solid rgba(255, 0, 0, 0.1); /* glowing red accent */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ff0000, #ff4c4c, #ff1c1c); /* glowing red gradient */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #e0e0e0;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ff1c1c; /* glowing red */
+}
+
+/* 🔘 Buttons */
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff0000, #ff1c1c, #ff4c4c);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+  display: inline-block;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #ff4c4c, #ff1c1c, #ff0000);
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.6); /* glowing effect */
+  transform: translateY(-2px);
+}
+
+/* ------------------ HERO ------------------ */
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg, #ff0000, #ff4c4c, #ff1c1c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  color: #bbb;
+}
+
+.hero-btn {
+  font-size: 18px;
+  padding: 12px 28px;
+}
+
+/* ------------------ CARDS ------------------ */
+.card {
+  background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 50%, #d0d0d0 100%);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 59, 59, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card:hover {
+  transform: translateY(-10px) rotate(1deg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border-color: rgba(255, 59, 59, 0.3);
+}
+
+/* ------------------ CARDS CONTAINER ------------------ */
+.cards-container {
+  display: flex;             /* arrange cards in a row */
+  flex-wrap: wrap;           /* allow wrapping to next row on smaller screens */
+  gap: 20px;                 /* spacing between cards */
+  justify-content: flex-start; /* align cards to left */
+  padding: 20px 0;
+}
+
+.cards-container .card {
+  flex: 1 1 250px;           /* flex-grow, flex-shrink, base width */
+  max-width: 300px;          /* prevent cards from stretching too much */
+  min-height: 250px;         /* ensures consistent height */
+}
+
+/* Responsive adjustments for cards */
+@media (max-width: 992px) {
+  .cards-container .card {
+    flex: 1 1 45%;           /* 2 cards per row on tablets */
+  }
+}
+
+@media (max-width: 768px) {
+  .cards-container {
+    justify-content: center; /* center cards on smaller screens */
+  }
+  .cards-container .card {
+    flex: 1 1 45%;           /* still 2 cards per row */
+  }
+}
+
+@media (max-width: 480px) {
+  .cards-container .card {
+    flex: 1 1 100%;          /* 1 card per row on mobile */
+  }
+}
+
+/* ------------------ MONITORING FORM ------------------ */
+.monitoring-form {
+  background: #0a0f2f;
+  border-radius: 18px;
+  padding: 40px;
+  margin: 60px auto;
+  max-width: 800px;
+  border: 1px solid rgba(255,0,0,0.05);
+  box-shadow: 0 10px 30px rgba(255,0,0,0.2);
+}
+
+.monitoring-form h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 28px;
+  background: linear-gradient(90deg, #ff0000, #ff4c4c, #ff1c1c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.monitoring-form label {
+  display: block;
+  font-weight: 600;
+  margin: 8px 0;
+  color: #e0e0e0;
+}
+
+.monitoring-form input,
+.monitoring-form textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,0,0,0.1);
+  outline: none;
+  font-size: 15px;
+  background: #0a0f2f;
+  color: #f5f5f5;
+  margin-bottom: 12px;
+  transition: 0.3s;
+}
+
+.monitoring-form input:focus,
+.monitoring-form textarea:focus {
+  border: 1px solid #ff0000;
+  box-shadow: 0 0 8px rgba(255,0,0,0.5);
+}
+
+.monitoring-form button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff0000, #ff1c1c, #ff4c4c);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.monitoring-form button:hover {
+  background: linear-gradient(135deg, #ff4c4c, #ff1c1c, #ff0000);
+  box-shadow: 0 8px 25px rgba(255,0,0,0.5);
+  transform: translateY(-2px);
+}
+
+/* ------------------ FOOTER ------------------ */
+footer {
+  background-color: #0a0f2f;
+  font-weight: 500;
+  text-align: center;
+  padding: 30px;
+  font-size: 30px;
+  color: #777;
+  border-top: 1px solid rgba(255,0,0,0.05);
+  margin-top: 40px;
+}
+
+/* Form field styles based on the provided design */
+
+/* Container for floating label input */
+.floating-label {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.floating-label input,
+.floating-label select,
+.floating-label textarea {
+  width: 100%;
+  padding: 1rem 0.75rem 0.25rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: transparent;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.floating-label label {
+  position: absolute;
+  top: 1rem;
+  left: 0.75rem;
+  color: #999;
+  font-size: 1rem;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+/* When input is focused or has value */
+.floating-label input:focus + label,
+.floating-label input:not(:placeholder-shown) + label,
+.floating-label select:focus + label,
+.floating-label select:not([value=""]) + label,
+.floating-label textarea:focus + label,
+.floating-label textarea:not(:placeholder-shown) + label {
+  top: 0.25rem;
+  left: 0.75rem;
+  font-size: 0.75rem;
+  color: #333;
+  background: white;
+  padding: 0 0.25rem;
+}
+
+/* Static label styles */
+.static-label {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.static-label label {
+  font-size: 0.875rem;
+  color: #555;
+  margin-bottom: 0.25rem;
+}
+
+/* Basic input styles */
+.basic-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.basic-input:focus {
+  border-color: #007bff;
+}
+
+/* Textarea styles */
+.textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.textarea:focus {
+  border-color: #007bff;
+}
+
+/* Validation states */
+.input-valid {
+  border-color: #28a745;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="%2328a745" height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M6.173 11.414l-3.536-3.536 1.414-1.414 2.122 2.121 4.95-4.95 1.414 1.414z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 16px 16px;
+}
+
+.input-invalid {
+  border-color: #dc3545;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="%23dc3545" height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M8 6.586l4.95-4.95 1.414 1.414L9.414 8l4.95 4.95-1.414 1.414L8 9.414l-4.95 4.95-1.414-1.414L6.586 8 1.636 3.05l1.414-1.414z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 16px 16px;
+}
+
+/* Password visibility toggle */
+.password-toggle {
+  position: relative;
+}
+
+.password-toggle input {
+  padding-right: 2.5rem;
+}
+
+.password-toggle .toggle-icon {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  transform: translateY(-50%);
+  cursor: pointer;
+  user-select: none;
+  color: #666;
+}
+
+/* Additional spacing */
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+/* Dashboard container styles */
+.dashboard {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  color: #e0e0e0;
+}
+
+.dashboard h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: #ff1c1c;
+}
+
+.dashboard p {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  color: #bbb;
+}
+
+/* Cards container */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+/* Card component */
+.card {
+  background: #1a1a2e;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(255, 28, 28, 0.3);
+  border: 1px solid rgba(255, 28, 28, 0.2);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(255, 28, 28, 0.6);
+}
+
+/* Form inside card */
+.card form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #ff0000, #ff1c1c, #ff4c4c);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 10px;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #ff4c4c, #ff1c1c, #ff0000);
+}
+
+/* Inputs and selects inside cards */
+.card input.form-control,
+.card select.form-control {
+  background: #0a0f2f;
+  border: 1px solid #333;
+  color: #eee;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.card input.form-control:focus,
+.card select.form-control:focus {
+  border-color: #ff1c1c;
+  outline: none;
+  box-shadow: 0 0 8px rgba(255, 28, 28, 0.5);
+}
+
+/* List items */
+.list-item {
+  background: #0a0f2f;
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin-bottom: 8px;
+  border: 1px solid #222;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ddd;
+  font-size: 0.95rem;
+  transition: background 0.3s ease;
+}
+
+.list-item:hover {
+  background: #1a1a2e;
+}
