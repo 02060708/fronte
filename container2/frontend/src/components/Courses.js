@@ -6,6 +6,9 @@ export default function Courses({ role }) {
   const [q, setQ] = useState("");
   const [newCourse, setNewCourse] = useState({ name: "", code: "", stream: "" });
 
+  // ------------------------
+  // Load courses from backend
+  // ------------------------
   async function loadCourses() {
     const token = localStorage.getItem("token");
     const res = await fetch("/api/courses?q=" + encodeURIComponent(q), {
@@ -14,7 +17,11 @@ export default function Courses({ role }) {
     if (res.ok) setCourses(await res.json());
   }
 
+  // ------------------------
+  // Load lecturers (for PL)
+  // ------------------------
   async function loadLecturers() {
+    if (role !== "pl") return;
     const token = localStorage.getItem("token");
     const res = await fetch("/api/users?role=lecturer", {
       headers: { Authorization: "Bearer " + token },
@@ -27,6 +34,9 @@ export default function Courses({ role }) {
     loadLecturers();
   }, []);
 
+  // ------------------------
+  // Add new course (PL)
+  // ------------------------
   async function addCourse(e) {
     e.preventDefault();
     const token = localStorage.getItem("token");
@@ -36,18 +46,38 @@ export default function Courses({ role }) {
       body: JSON.stringify(newCourse),
     });
     if (res.ok) {
-      loadCourses();
       setNewCourse({ name: "", code: "", stream: "" });
+      loadCourses();
+    } else {
+      const err = await res.json();
+      alert(err.error || "Failed to add course");
     }
   }
 
+  // ------------------------
+  // Assign lecturer to course (PL)
+  // ------------------------
   async function assignLecturer(courseId, lecturerId) {
+    if (!lecturerId) return;
     const token = localStorage.getItem("token");
-    await fetch("/api/courses/" + courseId, {
-      method: "PUT",
+    const res = await fetch(`/api/courses/${courseId}/assign`, {
+      method: "PATCH",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
-      body: JSON.stringify({ lecturer_id: lecturerId }),
+      body: JSON.stringify({ lecturerId }),
     });
+    if (res.ok) {
+      loadCourses();
+    } else {
+      const err = await res.json();
+      alert(err.error || "Failed to assign lecturer");
+    }
+  }
+
+  // ------------------------
+  // Search courses
+  // ------------------------
+  function search(e) {
+    e.preventDefault();
     loadCourses();
   }
 
@@ -62,24 +92,27 @@ export default function Courses({ role }) {
             placeholder="Course Name"
             value={newCourse.name}
             onChange={(e) => setNewCourse({ ...newCourse, name: e.target.value })}
+            required
           />
           <input
             className="form-control mb-2"
             placeholder="Code"
             value={newCourse.code}
             onChange={(e) => setNewCourse({ ...newCourse, code: e.target.value })}
+            required
           />
           <input
             className="form-control mb-2"
             placeholder="Stream"
             value={newCourse.stream}
             onChange={(e) => setNewCourse({ ...newCourse, stream: e.target.value })}
+            required
           />
           <button className="btn btn-primary">Add Course</button>
         </form>
       )}
 
-      <form onSubmit={(e) => { e.preventDefault(); loadCourses(); }} className="mb-2 d-flex">
+      <form onSubmit={search} className="mb-2 d-flex">
         <input
           className="form-control me-2"
           value={q}
@@ -89,17 +122,26 @@ export default function Courses({ role }) {
         <button className="btn btn-secondary">Search</button>
       </form>
 
+      {courses.length === 0 && <p>No courses found.</p>}
+
       {courses.map((c) => (
-        <div key={c.id} className="border p-2 mb-2">
-          {c.name} ({c.code}) - {c.stream}
+        <div key={c.id} className="border p-2 mb-2 d-flex justify-content-between align-items-center">
+          <div>
+            {c.name} ({c.code}) - {c.stream}
+            {c.lecturer_name && ` | Lecturer: ${c.lecturer_name}`}
+          </div>
+
           {role === "pl" && (
             <select
+              className="form-select w-auto"
               onChange={(e) => assignLecturer(c.id, e.target.value)}
-              className="ms-2"
+              defaultValue=""
             >
-              <option>Assign Lecturer</option>
+              <option value="">Assign Lecturer</option>
               {lecturers.map((l) => (
-                <option key={l.id} value={l.id}>{l.full_name}</option>
+                <option key={l.id} value={l.id}>
+                  {l.full_name}
+                </option>
               ))}
             </select>
           )}
