@@ -11,7 +11,7 @@ export default function PRLDashboard() {
 
       <div className="cards">
         <div className="card">
-          <h3>Sections</h3>
+          <h3>Courses</h3>
           <p>Manage and view courses.</p>
           <button onClick={() => navigate("/courses")}>Access Now</button>
         </div>
